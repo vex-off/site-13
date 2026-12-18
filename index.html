@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110925">
+  <meta name="description" content="Dans 13, une âme pure se réveille en Enfer sous les traits d’un démon. Suivez sa chute et découvrez le jeu de plateforme, son univers et son équipe.">
+  <title>13 — De l’Enfer au Paradis</title>
+  <link rel="icon" type="image/png" href="art/embleme.png">
+  <link rel="preload" href="art/paradis.webp" as="image" media="(aspect-ratio > 4/5)">
+  <link rel="preload" href="art/paradis-portrait.webp" as="image" media="(max-aspect-ratio: 4/5)">
+  <link rel="preload" href="art/13.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sprites.js"></script>
+  <script defer src="ambiance.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#accueil" aria-label="13 — Retour à l’accueil">
+      <img src="art/embleme.png" width="70" height="52" alt="">
+    </a>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a href="#accueil" aria-current="location">Accueil</a>
+      <a href="#jeu">Le jeu</a>
+      <a href="#univers">L’univers</a>
+      <a href="#equipe">L’équipe</a>
+    </nav>
+    <div class="tools">
+      <button id="sound" aria-label="Ambiance sonore" aria-pressed="false">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Son <span id="sound-state">off</span></span>
+      </button>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="accueil" aria-label="13, la chute" tabindex="-1">
+      <div class="stage">
+        <div class="panorama" aria-hidden="true">
+          <img class="chasm" src="art/abime.webp" alt="">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="art/paradis-portrait.webp">
+            <img class="sky" src="art/paradis.webp" alt="" fetchpriority="high">
+          </picture>
+          <picture>
+            <source media="(max-aspect-ratio: 3/5)" srcset="art/enfer-portrait.webp">
+            <img class="hell" src="art/enfer.webp" alt="">
+          </picture>
+          <div class="vignette"></div>
+        </div>
+        <h1><img src="art/13.webp" alt="13" fetchpriority="high"></h1>
+        <div class="island" aria-hidden="true">
+          <img src="art/plateforme.webp" width="2172" height="724" alt="">
+          <canvas id="angel" width="560" height="480"></canvas>
+        </div>
+        <canvas id="dust" aria-hidden="true"></canvas>
+        <canvas id="hero" width="640" height="576" role="img" aria-label="Une âme en cape blanche poussée dans le vide par un ange déchu tombe en Enfer. Elle s’y relève sous les traits d’un démon."></canvas>
+        <div class="flash" aria-hidden="true"></div>
+        <div class="roll" aria-hidden="true"></div>
+        <div class="awakening">
+          <p>Une âme pure.<br>Un corps de démon.</p>
+        </div>
+        <div class="prompt">
+          <button id="descend" aria-label="Défiler pour chuter ou lancer la chute automatique">
+            <span class="cue"><span class="flourish"></span><span id="cue-text">Défiler pour chuter</span><span class="flourish"></span></span>
+            <span class="chevrons" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+        <button class="screen" aria-label="Plein écran" title="Plein écran" hidden><span></span></button>
+        <a class="skip" href="#jeu">Passer l’intro <span aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <section id="jeu" class="chapter" tabindex="-1" aria-labelledby="game-title">
+      <img class="landscape" src="art/ascension.webp" alt="Le héros encapuchonné et cornu, écharpe rouge au vent, observe les plateformes qui montent vers une brèche dans le ciel.">
+      <div class="story">
+        <span class="kicker">Le jeu</span>
+        <h2 id="game-title">Remonter<br>au Paradis</h2>
+        <p>Tu étais à quelques marches du Paradis quand un inconnu vêtu de noir t’a poussé dans le vide. Tu te réveilles en Enfer. Deux cornes ont percé ta capuche. Ton âme, elle, est toujours pure.</p>
+        <p>Dans <strong>13</strong>, un jeu de plateforme en 2D, saute de ruine en ruine pour retrouver l’escalier béni. Écoute les âmes exilées et lis les écrits laissés par les anges. Au fil de l’ascension, une question s’impose. <em>Qui mérite vraiment sa place là-haut&nbsp;?</em></p>
+        <a class="action" href="#univers">Explorer l’univers <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <section id="univers" class="chapter" tabindex="-1" aria-label="L’univers de 13" aria-roledescription="carrousel">
+      <img class="landscape" src="art/dechu.webp" alt="Un ange aux ailes noires attend au pied de l’escalier béni.">
+      <img class="landscape" src="art/paradis.webp" alt="Les tours du Paradis dans les nuages." hidden>
+      <img class="landscape" src="art/enfer.webp" alt="L’Enfer sous une éclipse couleur de feu." hidden>
+      <div class="story">
+        <span class="kicker">L’univers</span>
+        <div class="pages" aria-live="polite" aria-atomic="true">
+          <article>
+            <h2>Les treize<br>anges déchus</h2>
+            <p>Autrefois, treize anges veillaient sur l’équilibre entre le Paradis et l’Enfer. Puis Dieu les a bannis. Depuis leur départ, les règles du jugement ont changé.</p>
+            <p>L’inconnu à la cape noire est l’un des treize. Il t’a poussé délibérément. Pourquoi t’a-t-il choisi, toi, au milieu de toutes ces âmes&nbsp;?</p>
+          </article>
+          <article hidden>
+            <h2>L’essence<br>de vie</h2>
+            <p>Aux portes du Paradis, chaque âme doit céder une part de son essence de vie. Dieu accorde les places à celles qui en offrent le plus.</p>
+            <p>Seul l’âge d’une âme détermine la quantité d’essence qu’elle possède. Même la plus généreuse des jeunes âmes peut se présenter les mains vides.</p>
+          </article>
+          <article hidden>
+            <h2>Les âmes<br>exilées</h2>
+            <p>En Enfer, tu rencontres des âmes qui ont passé leur vie à aider les autres. Leur seul tort est d’être trop jeunes. Chaque exil libère une place pour une âme plus ancienne.</p>
+            <p>Tu voulais retrouver ta place au Paradis. Désormais, tu remontes pour mettre fin à ce marché et rétablir l’équilibre entre les deux mondes.</p>
+          </article>
+        </div>
+        <div class="controls">
+          <button aria-label="Chapitre précédent" class="prev"><span class="arrow"></span></button>
+          <div class="markers">
+            <button aria-label="Les treize anges déchus" aria-current="true"></button>
+            <button aria-label="L’essence de vie"></button>
+            <button aria-label="Les âmes exilées"></button>
+          </div>
+          <button aria-label="Chapitre suivant" class="next"><span class="arrow"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe" class="team" tabindex="-1" aria-labelledby="team-title">
+      <h2 id="team-title">L’équipe</h2>
+      <dl>
+        <div><dt>Chef dev</dt><dd>Vex</dd></div>
+        <div><dt>Développement</dt><dd>Mizuro</dd></div>
+        <div><dt>Direction artistique</dt><dd>Nino Joly</dd></div>
+        <div><dt>Lore</dt><dd>Nino Joli</dd></div>
+        <div><dt>Musique</dt><dd>Real Coudre</dd></div>
+      </dl>
+      <a href="#accueil" class="action">Revivre la chute <span class="arrow" aria-hidden="true"></span></a>
+    </section>
+  </main>
+</body>
+</html>
