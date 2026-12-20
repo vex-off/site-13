@@ -1,0 +1,97 @@
+#modal{padding:0;max-width:94vw;max-height:92dvh;width:550px;border:1px solid #aa776257;background:radial-gradient(ellipse at 50% 0%,#381315,#13090c 50%,#0d070a);color:var(--bone);overflow:hidden;box-shadow:0 20px 150px #000b;font-size:1.04rem;line-height:1.52}
+#modal[open]{animation:unseal .3s ease-out}
+#modal::backdrop{background:rgba(9,1,3,.78);backdrop-filter:blur(8px)}
+@keyframes unseal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#modal.double,#modal.gallery{width:930px}
+#modal.ledger{width:680px}
+#modal.finale{width:680px;background:#060204}
+#modal.full{width:100%;height:100%;max-width:100%;max-height:100%;background:#070305}
+#close{display:grid;place-items:center;position:absolute;z-index:8;top:14px;right:14px;height:40px;width:40px;border-radius:50%;background:#100407b0;border:1px solid #ffe4c442}
+#close svg{width:22px;height:22px}
+#sheet{max-height:calc(92dvh - 2px);overflow:auto;scrollbar-color:#aa6050 transparent;scrollbar-width:thin;overscroll-behavior:contain}
+#modal:is(.single,.ledger) #sheet,.paper{padding:clamp(42px,4.7vw,72px) clamp(27px,4vw,70px)}
+#sheet .eyebrow{color:var(--gold);letter-spacing:.26em;font-size:.77rem;white-space:nowrap;gap:1em}
+#sheet .ornament i{width:clamp(19px,3vw,48px)}
+#modal h2,#modal h3,#modal p{margin:0}
+#modal h2{font:400 clamp(2.5rem,5.1vw,4.2rem)/1.07 var(--roman);letter-spacing:.012em;text-align:center;margin:10px 0 25px}
+#modal h3{font:500 1.65rem/1.26 var(--roman);margin:.7em 0 .25em}
+#modal p{font-size:1.017rem;color:#e5ccc1;margin-bottom:.75em}
+#modal p.meta{padding-top:1em;color:var(--gold);font-size:.93rem;letter-spacing:.03em}
+#modal .fine{font-size:.89rem;color:#d4ad9c;margin:1.2em auto .6em;max-width:320px}
+.single #sheet,.ledger #sheet,.ending,.paper:has(.lock),.paper:has(.status){text-align:center}
+.spread{display:grid;grid-template-columns:42% 58%;min-height:min(67vh,630px)}
+.plate{position:relative;min-height:100%;background:#1d0608}
+.plate img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.plate.le-seuil-mobile img{object-position:center 25%}
+.plate.sanctuaire img{object-position:68% 50%}
+.plate .trace{left:58%;top:73%}
+.lock{color:var(--gold);width:35px;height:43px;margin:12% auto 5%}
+.cta{display:block;color:#ffedd5;background:#811c1b;border:1px solid #fc9b72a6;margin:1.7rem auto .7rem;padding:.76em 1.8em;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem}
+.cta:disabled{background:#351013;color:#dfc4b8}
+.text-link{display:block;margin:1.2em auto 0;color:#ffcea4;font-size:.94rem;letter-spacing:.095em;border-bottom:1px solid #ce8b6a95;padding:6px 1px}
+.text-link.dim{font-size:.89rem;color:#d8b8a4;border:0;margin-top:.7em}
+#modal .status{color:#ffb48c;margin-top:-10px;font-size:.94rem;letter-spacing:.09em}
+article{margin-top:24px;text-align:left;border-top:1px solid #cc886937;padding-top:4px}
+#modal .quote{font:400 clamp(1.6rem,2.4vw,2rem)/1.28 var(--roman);margin:1em 0 1.3em;color:#ffe7d4;text-wrap:pretty}
+#modal.ledger h2{font-size:clamp(2rem,4vw,3rem)}
+.record{width:60px;height:48px;margin:0 auto 28px;color:var(--gold)}
+.frags{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:22px 0 0}
+.frags button{display:flex;align-items:center;text-align:left;gap:12px;padding:13px 0;border-top:1px solid #d285632b;font-family:var(--roman);font-size:1.27rem}
+.frags .unseen{color:#cbaca1;font:400 .97rem var(--sans)}
+.frags svg{height:22px;width:22px;color:var(--gold)}
+.unseen svg{padding:5px}
+.ending{padding:3% 6% 6%}
+.ending img{width:min(52vh,100%);margin:0 auto 3%;animation:watch 2.8s both}
+@keyframes watch{from{opacity:0;filter:saturate(0)}to{opacity:1;filter:saturate(1)}}
+#modal.finale h2{font-size:clamp(2.1rem,3.8vw,3rem)}
+#modal.finale .quote{animation:unseal 1.4s 1.3s both;font-size:1.6rem}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+#modal.full #sheet{max-height:100%;height:100%}
+.enlarged,.enlarged img{height:100%;width:100%;object-fit:contain;cursor:zoom-out;display:block}
+.museum{padding:28px 28px 24px}
+#modal .museum h2{font-size:clamp(2.4rem,3vw,3.2rem);margin:.09em 0 .36em}
+.frame{position:relative;background:#050103;display:grid;place-items:center}
+.frame .zoom,.frame .zoom img,.frame video{display:block;cursor:zoom-in;max-width:100%;object-fit:contain;width:100%;height:min(53vh,480px)}
+.frame video{cursor:auto}
+.frame .secret{left:96%;top:16%}
+.caption,.thumbs{display:flex;align-items:center;gap:9px}
+.caption{margin-top:19px;justify-content:space-between}
+#modal .caption h3{margin:0;font:400 1.53rem var(--roman)}
+.caption span{font-size:.89rem;color:#d6ad9a}
+.thumbs button{position:relative;width:65px;height:44px;opacity:.72}
+.thumbs button[aria-pressed=true]{opacity:1;outline:1px solid var(--bone);outline-offset:3px}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs svg{position:absolute;top:50%;left:50%;width:25px;height:25px;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 5px #000)}
+.map-place{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border-block-start:1px solid #d982603f;padding:14px 0}
+.map-place b{font:400 1.73rem/1.19 var(--roman)}
+.map-place span{color:#ecb99c;font-size:.96rem}
+.subnav{display:flex;justify-content:center;gap:21px;border-top:1px solid #d982603f}
+.subnav .text-link{margin-inline:0;letter-spacing:.04em}
+dl{margin:0 auto 30px}
+dl div{margin-bottom:20px}
+dt{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#ffbd94}
+dd{font:400 1.8rem var(--roman);margin:0}
+@media (max-width:740px){
+  #modal{max-width:94vw}
+  .spread{display:block}
+  .plate{height:21dvh}
+  .plate img{object-position:50% 36%}
+  .paper{padding:30px 7%}
+  #modal h2{margin-bottom:19px}
+  #sheet .eyebrow{font-size:.75rem;letter-spacing:.18em}
+  #modal .quote{font-size:1.5rem}
+  #close{top:8px;right:8px;width:35px;height:35px}
+  .lock{margin:4% auto}
+  .frags{column-gap:13px}
+  .frags button{font-size:1.1rem;gap:6px}
+  .frags .unseen{font-size:.89rem}
+  .frags svg{flex-shrink:0;width:17px}
+  .museum{padding:42px 12px 24px}
+  .frame .zoom,.frame .zoom img,.frame video{height:min(40svh,78vw)}
+  .frame .secret{left:91%}
+  .thumbs button{width:clamp(35px,13vw,60px)}
+  .caption{flex-direction:column;text-align:center;gap:18px}
+  .subnav{gap:15px;flex-wrap:wrap}
+  .subnav .text-link{font-size:.89rem}
+  .map-place span{font-size:.9rem;text-align:right}
+}

@@ -3,134 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#110925">
-  <meta name="description" content="Dans 13, une âme pure se réveille en Enfer sous les traits d’un démon. Suivez sa chute et découvrez le jeu de plateforme, son univers et son équipe.">
-  <title>13 — De l’Enfer au Paradis</title>
-  <link rel="icon" type="image/png" href="art/embleme.png">
-  <link rel="preload" href="art/paradis.webp" as="image" media="(aspect-ratio > 4/5)">
-  <link rel="preload" href="art/paradis-portrait.webp" as="image" media="(max-aspect-ratio: 4/5)">
-  <link rel="preload" href="art/13.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="sprites.js"></script>
-  <script defer src="ambiance.js"></script>
-  <script defer src="scene.js"></script>
-  <script defer src="site.js"></script>
+  <meta name="theme-color" content="#100307">
+  <meta name="description" content="Une main te pousse au seuil du Paradis. Vis la chute et explore l’Enfer de 13, un jeu de plateforme solo en développement chez VexLab.">
+  <title>13 — La Chute · VexLab</title>
+  <link rel="icon" href="art/sceau.svg">
+  <link rel="modulepreload" href="scenes.js">
+  <link rel="modulepreload" href="prologue.js">
+  <link rel="modulepreload" href="jeu.js">
+  <link rel="modulepreload" href="demon.js">
+  <link rel="modulepreload" href="son.js">
+  <link rel="modulepreload" href="pages.js">
+  <link rel="preload" href="type/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="type/jost.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="sanctuaire.css">
+  <link rel="stylesheet" href="pages.css">
+  <script type="module" src="main.js"></script>
 </head>
 <body>
-  <header class="masthead">
-    <a class="brand" href="#accueil" aria-label="13 — Retour à l’accueil">
-      <img src="art/embleme.png" width="70" height="52" alt="">
-    </a>
-    <nav id="navigation" aria-label="Navigation principale">
-      <a href="#accueil" aria-current="location">Accueil</a>
-      <a href="#jeu">Le jeu</a>
-      <a href="#univers">L’univers</a>
-      <a href="#equipe">L’équipe</a>
-    </nav>
-    <div class="tools">
-      <button id="sound" aria-label="Ambiance sonore" aria-pressed="false">
-        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span>Son <span id="sound-state">off</span></span>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="eye" viewBox="0 0 42 36">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 18Q21 0 40 18Q21 36 2 18Z M10 8l3 3m16 0 3-3M10 28l3-3m16 0 3 3"/>
+          <circle cx="21" cy="18" r="8"/>
+        </g>
+        <path fill="currentColor" d="M21 0l1 7-1 2-1-2zm0 36-1-7 1-2 1 2zm0-24 3 6-3 6-3-6z"/>
+      </symbol>
+      <symbol id="gem" viewBox="0 0 32 40"><path fill="currentColor" d="M16 0C18 15 19 18 32 20 19 21 18 25 16 40 14 25 13 21 0 20 13 18 14 15 16 0Z"/></symbol>
+      <symbol id="vex" viewBox="0 0 78 54">
+        <g fill="currentColor" id="vwing">
+          <path d="M1 3C10 10 21 9 29 14L37 35 26 19Q8 14 1 3ZM6 14Q16 18 25 21L30 28C22 23 14 24 6 14ZM12 24Q22 26 30 31L34 38Q28 33 23 32ZM21 34Q31 36 35 42L38 50Z"/>
+          <path d="M22 8Q28 10 35 10L32 12 39 34V51L27 14Z"/>
+        </g>
+        <use href="#vwing" transform="translate(78 0) scale(-1 1)"/>
+        <path fill="currentColor" d="M39 0 41.7 7 39 17 36.3 7ZM39 26l1.5-6-1.5-2-1.5 2Z"/>
+      </symbol>
+      <symbol id="skipIcon" viewBox="0 0 24 24"><path d="m3.5 5.5 9.5 6.5-9.5 6.5zm9 0 9.5 6.5-9.5 6.5z" fill="currentColor"/></symbol>
+      <symbol id="x" viewBox="0 0 32 32"><path d="m6 6 20 20M6 26 26 6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="scroll" viewBox="0 0 26 40"><rect x="3.5" y="2" width="19" height="32" rx="9.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M13 9v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+      <symbol id="play" viewBox="0 0 32 32"><path d="M9 5 26 16 9 27Z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <main id="stage">
+    <section id="prologue" aria-label="Prologue. La Chute">
+      <div id="gulf"><img id="depth" src="art/abime.webp" alt=""><img id="watcher" src="art/le-veilleur.webp" alt=""></div>
+      <div id="opening">
+        <picture><source media="(max-aspect-ratio: 4/5)" srcset="art/le-seuil-mobile.webp"><img id="heaven" src="art/le-seuil.webp" alt="Un ange encapuchonné pousse une âme du haut de l’escalier du Paradis." fetchpriority="high"></picture>
+      </div>
+      <div class="vignette"></div>
+      <div id="title">
+        <div class="eyebrow ornament"><i></i>Prologue<i></i></div>
+        <h1 aria-label="La Chute"><span>L</span>a <span>C</span>hute</h1>
+      </div>
+      <div id="credits" aria-live="polite"></div>
+      <div id="oath">
+        <span>Avec la bénédiction de…</span>
+        <div aria-hidden="true" id="erased"><span>D</span><span>i</span><span>e</span><span>u</span></div>
+      </div>
+      <button id="soul-secret" class="secret" aria-label="Examiner l’éclat dans la chute" hidden><svg><use href="#gem"/></svg></button>
+      <button id="descend" aria-label="Faire défiler pour chuter">
+        <span class="mouse" aria-hidden="true"><i></i></span>
+        <span class="swipe" aria-hidden="true"><i></i></span>
+        <span class="eyebrow"><span class="mouse-label">Défiler</span><span class="swipe-label">Glisser</span> pour chuter</span>
       </button>
-      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span></button>
-    </div>
-  </header>
-
-  <main>
-    <section class="intro" id="accueil" aria-label="13, la chute" tabindex="-1">
-      <div class="stage">
-        <div class="panorama" aria-hidden="true">
-          <img class="chasm" src="art/abime.webp" alt="">
-          <picture>
-            <source media="(max-aspect-ratio: 4/5)" srcset="art/paradis-portrait.webp">
-            <img class="sky" src="art/paradis.webp" alt="" fetchpriority="high">
-          </picture>
-          <picture>
-            <source media="(max-aspect-ratio: 3/5)" srcset="art/enfer-portrait.webp">
-            <img class="hell" src="art/enfer.webp" alt="">
-          </picture>
-          <div class="vignette"></div>
-        </div>
-        <h1><img src="art/13.webp" alt="13" fetchpriority="high"></h1>
-        <div class="island" aria-hidden="true">
-          <img src="art/plateforme.webp" width="2172" height="724" alt="">
-          <canvas id="angel" width="560" height="480"></canvas>
-        </div>
-        <canvas id="dust" aria-hidden="true"></canvas>
-        <canvas id="hero" width="640" height="576" role="img" aria-label="Une âme en cape blanche poussée dans le vide par un ange déchu tombe en Enfer. Elle s’y relève sous les traits d’un démon."></canvas>
-        <div class="flash" aria-hidden="true"></div>
-        <div class="roll" aria-hidden="true"></div>
-        <div class="awakening">
-          <p>Une âme pure.<br>Un corps de démon.</p>
-        </div>
-        <div class="prompt">
-          <button id="descend" aria-label="Défiler pour chuter ou lancer la chute automatique">
-            <span class="cue"><span class="flourish"></span><span id="cue-text">Défiler pour chuter</span><span class="flourish"></span></span>
-            <span class="chevrons" aria-hidden="true"><i></i><i></i></span>
-          </button>
-        </div>
-        <button class="screen" aria-label="Plein écran" title="Plein écran" hidden><span></span></button>
-        <a class="skip" href="#jeu">Passer l’intro <span aria-hidden="true"></span></a>
-      </div>
+      <nav id="timeline" aria-label="Étapes de la chute" hidden></nav>
     </section>
-
-    <section id="jeu" class="chapter" tabindex="-1" aria-labelledby="game-title">
-      <img class="landscape" src="art/ascension.webp" alt="Le héros encapuchonné et cornu, écharpe rouge au vent, observe les plateformes qui montent vers une brèche dans le ciel.">
-      <div class="story">
-        <span class="kicker">Le jeu</span>
-        <h2 id="game-title">Remonter<br>au Paradis</h2>
-        <p>Tu étais à quelques marches du Paradis quand un inconnu vêtu de noir t’a poussé dans le vide. Tu te réveilles en Enfer. Deux cornes ont percé ta capuche. Ton âme, elle, est toujours pure.</p>
-        <p>Dans <strong>13</strong>, un jeu de plateforme en 2D, saute de ruine en ruine pour retrouver l’escalier béni. Écoute les âmes exilées et lis les écrits laissés par les anges. Au fil de l’ascension, une question s’impose. <em>Qui mérite vraiment sa place là-haut&nbsp;?</em></p>
-        <a class="action" href="#univers">Explorer l’univers <span class="arrow" aria-hidden="true"></span></a>
+    <section id="hell" aria-label="Le sanctuaire en Enfer" hidden>
+      <div id="world">
+        <img id="backdrop" alt="" src="art/sanctuaire.webp">
+        <div id="crater" aria-hidden="true"></div>
+        <div id="stations"></div>
+        <div id="sparks"></div>
+        <img id="treize" src="art/treize.svg" alt="13">
       </div>
-    </section>
-
-    <section id="univers" class="chapter" tabindex="-1" aria-label="L’univers de 13" aria-roledescription="carrousel">
-      <img class="landscape" src="art/dechu.webp" alt="Un ange aux ailes noires attend au pied de l’escalier béni.">
-      <img class="landscape" src="art/paradis.webp" alt="Les tours du Paradis dans les nuages." hidden>
-      <img class="landscape" src="art/enfer.webp" alt="L’Enfer sous une éclipse couleur de feu." hidden>
-      <div class="story">
-        <span class="kicker">L’univers</span>
-        <div class="pages" aria-live="polite" aria-atomic="true">
-          <article>
-            <h2>Les treize<br>anges déchus</h2>
-            <p>Autrefois, treize anges veillaient sur l’équilibre entre le Paradis et l’Enfer. Puis Dieu les a bannis. Depuis leur départ, les règles du jugement ont changé.</p>
-            <p>L’inconnu à la cape noire est l’un des treize. Il t’a poussé délibérément. Pourquoi t’a-t-il choisi, toi, au milieu de toutes ces âmes&nbsp;?</p>
-          </article>
-          <article hidden>
-            <h2>L’essence<br>de vie</h2>
-            <p>Aux portes du Paradis, chaque âme doit céder une part de son essence de vie. Dieu accorde les places à celles qui en offrent le plus.</p>
-            <p>Seul l’âge d’une âme détermine la quantité d’essence qu’elle possède. Même la plus généreuse des jeunes âmes peut se présenter les mains vides.</p>
-          </article>
-          <article hidden>
-            <h2>Les âmes<br>exilées</h2>
-            <p>En Enfer, tu rencontres des âmes qui ont passé leur vie à aider les autres. Leur seul tort est d’être trop jeunes. Chaque exil libère une place pour une âme plus ancienne.</p>
-            <p>Tu voulais retrouver ta place au Paradis. Désormais, tu remontes pour mettre fin à ce marché et rétablir l’équilibre entre les deux mondes.</p>
-          </article>
+      <div class="vignette"></div>
+      <div id="interact"></div>
+      <div id="help"></div>
+      <div id="touch">
+        <div>
+          <button data-control="left" aria-label="Gauche"><svg viewBox="0 0 32 32"><path d="M21 8 11 16 21 24Z" fill="currentColor"/></svg></button>
+          <button data-control="right" aria-label="Droite"><svg viewBox="0 0 32 32"><path d="M11 8 21 16 11 24Z" fill="currentColor"/></svg></button>
         </div>
-        <div class="controls">
-          <button aria-label="Chapitre précédent" class="prev"><span class="arrow"></span></button>
-          <div class="markers">
-            <button aria-label="Les treize anges déchus" aria-current="true"></button>
-            <button aria-label="L’essence de vie"></button>
-            <button aria-label="Les âmes exilées"></button>
-          </div>
-          <button aria-label="Chapitre suivant" class="next"><span class="arrow"></span></button>
+        <div>
+          <button data-control="use" aria-label="Interagir"><svg><use href="#eye"/></svg></button>
+          <button data-control="jump" aria-label="Sauter"><svg viewBox="0 0 32 32"><path d="M5 24Q16-9 27 24M5 19v5m22-5v5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="16" cy="8" r="3" fill="currentColor"/></svg></button>
         </div>
       </div>
     </section>
-
-    <section id="equipe" class="team" tabindex="-1" aria-labelledby="team-title">
-      <h2 id="team-title">L’équipe</h2>
-      <dl>
-        <div><dt>Chef dev</dt><dd>Vex</dd></div>
-        <div><dt>Développement</dt><dd>Mizuro</dd></div>
-        <div><dt>Direction artistique</dt><dd>Nino Joly</dd></div>
-        <div><dt>Lore</dt><dd>Nino Joli</dd></div>
-        <div><dt>Musique</dt><dd>Real Coudre</dd></div>
-      </dl>
-      <a href="#accueil" class="action">Revivre la chute <span class="arrow" aria-hidden="true"></span></a>
-    </section>
+    <canvas id="action" aria-hidden="true"></canvas>
+    <div id="fade"></div>
+    <header>
+      <button class="brand" id="brand" aria-label="VexLab — Crédits"><svg aria-hidden="true"><use href="#vex"/></svg>VexLab</button>
+      <div class="tools">
+        <button id="fragments" aria-label="Fragments retrouvés" hidden><svg><use href="#eye"/></svg><span>0 / 13</span></button>
+        <button id="sound" aria-label="Activer le son" title="Activer le son" aria-pressed="false">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="sound-label">Son coupé</span>
+        </button>
+        <span class="divider"></span>
+        <button id="skip">Passer l’intro <svg aria-hidden="true"><use href="#skipIcon"/></svg></button>
+        <button id="menu" hidden>Menu <span class="burger"></span></button>
+      </div>
+    </header>
+    <div id="notice" role="status"></div>
+    <noscript>Active JavaScript pour vivre la chute et explorer le sanctuaire.</noscript>
   </main>
+  <div id="space" aria-hidden="true"></div>
+  <dialog id="modal" aria-labelledby="modal-heading">
+    <button id="close" aria-label="Fermer"><svg><use href="#x"/></svg></button>
+    <div id="sheet"></div>
+  </dialog>
 </body>
 </html>
