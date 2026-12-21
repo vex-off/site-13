@@ -92,11 +92,11 @@ export function clearKeys(){
   held.clear();touchControls.clear();padDir=0;padA=padX=false;keyFocus=null
 }
 function jump(){
-  if(locked||height>0||clock<.84)return
+  if(locked||height>0||clock<1.2)return
   vy=810*scale;playNote(180,.22,.11,.015,380)
 }
 function use(){
-  if(locked||clock<.84)return
+  if(locked||clock<1.2)return
   if(lightTarget!==-1)actions.collect(lightTarget)
   else if(near!==-1)actions.open(near)
   else actions.open('menu')
@@ -137,10 +137,10 @@ export function gameFrame(dt,t,paused){
   const buttons=Array.from(touchControls.values())
   const left=held.has('q')||held.has('a')||held.has('arrowleft')||buttons.includes('left')
   const right=held.has('d')||held.has('arrowright')||buttons.includes('right')
-  let move=paused||clock<.7?0:Number(right)-Number(left)||padDir
+  let move=paused||clock<1.2?0:Number(right)-Number(left)||padDir
   if(move){destination=null;keyFocus=null}
   const distance=now*limit(view.w*.54,305,900)/worldW
-  if(destination&&clock>=.7&&!paused){
+  if(destination&&clock>=1.2&&!paused){
     const dx=destination.x-pos
     move=Math.sign(dx)
     if(Math.abs(dx)<=distance){
@@ -153,7 +153,7 @@ export function gameFrame(dt,t,paused){
   }
   if(move){
     dir=move;pos=limit(pos+distance*move*(destination?1.12:1),.033,.967)
-    walk+=now*15;step+=now
+    walk+=now*9;step+=now
     if(step>.215&&!height){foot();step=0}
   }
   if(vy||height){
@@ -177,11 +177,11 @@ export function gameFrame(dt,t,paused){
   if($('interact').textContent!==prompt)$('interact').textContent=prompt
   const x=pos*worldW-camera
   $('interact').style.left=limit(x,102,view.w-102)+'px'
-  const rise=ease(.24,1.19,clock)
+  const rise=ease(.24,1.2,clock)
   $('fade').style.opacity=1-ease(.03,.46,clock)
   $('treize').style.opacity=ease(.78,1.99,clock)
   $('treize').style.transform='translate(-50%,'+((1-ease(.66,2.1,clock))*48)+'px)'
   atmosphere(t,0,true,camera)
-  demon(x,floor+shake,scale,dir,walk,move,height,t,rise)
+  demon(x,floor+shake,scale,dir,walk,move,height,t,rise,clock)
   burst(clock,x,floor,scale)
 }

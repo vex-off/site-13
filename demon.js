@@ -1,9 +1,11 @@
 import {c,view,oval,shape,line,aura,limit,ease} from './scenes.js'
+import {hellHero} from './hero.js'
 const black='#09050b',rim='#f66e49',white='#fffee4'
 const face=new Path2D('M-25 -53C-28 -67 -20 -73 -12 -76Q-8 -79 0 -81L-2 -77Q10 -80 21 -73Q32 -65 27 -51C25 -38 12 -32 3 -32C-13 -32 -23 -40 -25 -53Z')
 const horn=new Path2D('M13 -67Q19 -88 32 -98Q31 -88 37 -84Q39 -72 22 -61L23 -66Z')
 const leg=new Path2D('M-6 0Q-7 12 -4 23Q-6 29 -3 29L10 29Q10 25 4 24L6 3Z')
-export function demon(x,y,scale,dir,phase,running,altitude,t,rise){
+export function demon(x,y,scale,dir,phase,running,altitude,t,rise,clock){
+  if(hellHero(x,y,scale,dir,phase,running,altitude,t,rise,clock))return
   const {dpr}=view,sway=Math.sin(t*2.7),gait=Math.sin(phase),stride=running?gait:0
   const bounce=running?Math.abs(Math.cos(phase))*4:sway*1.35
   const riseY=ease(.03,1,rise),air=limit(altitude/(30*scale))

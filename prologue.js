@@ -1,4 +1,5 @@
 import {$,view,media,limit,mix,ease,soul,atmosphere,c,oval,aura} from './scenes.js'
+import {pureSoul} from './hero.js'
 export const cast=[['Direction','Vex'],['Développement','Vex · Mizuro'],['Design','Nino Joly'],['Musique','Real Coudré']]
 export const marks=[0,.18,.343,.506,.669,.838,1]
 const names=['Le seuil',...cast.map(entry=>entry[0]),'La bénédiction','Le sanctuaire']
@@ -113,6 +114,8 @@ export function intro(t,dt,p,found){
   const rotation=mix(.12+release*.65,1.52+(still?0:.45*Math.sin(p*15)),abyss)
   const size=limit(Math.min(h/810,w/686),.62,1.74)
   if(p<.02)releaseLight(age,fromX,fromY,size)
-  soul(t,x,mix(y,h*.794,drop),size*mix(1,.79,abyss),rotation,abyss,1-release)
+  const heroY=mix(y,h*.72,drop)
+  const heroSize=size*mix(1,.88,abyss)
+  if(!pureSoul(t,x,heroY,heroSize,p,release,drop))soul(t,x,heroY,heroSize,rotation,abyss,1-release)
   $('fade').style.opacity=ease(.978,1,p)
 }
