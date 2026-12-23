@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>13 — Page réservée à l’équipe</title>
+<link rel="icon" href="../art/sceau.svg">
+<style>
+@font-face{font-family:C;src:url(../type/cormorant-garamond.woff)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#100307;color:#ffeddb;font:20px/1.4 C,Georgia,serif;text-align:center}
+form{display:grid;gap:16px;width:min(100%,340px)}img{width:84px;margin:auto}h1{font-size:34px;line-height:1.1;margin:0}
+input,button{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #8a4a3c;background:#200b17;color:inherit;text-align:center}
+button{background:#ff7b3d;color:#240a10;border:0;cursor:pointer}:focus-visible{outline:2px solid #ffeddb;outline-offset:3px}p{margin:0;min-height:1.4em}
+</style></head><body>
+<form id="f"><img src="../art/sceau.svg" alt=""><h1>Page réservée à l’équipe</h1>
+<label for="k">Mot de passe</label><input id="k" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<button>Ouvrir</button><p id="m" role="status"></p></form>
+<script>
+// Le contenu est chiffré (AES-GCM, clé dérivée du mot de passe). Le lien complet le contient après le #, qui n’est jamais envoyé au serveur.
+const f=document.getElementById('f'),k=document.getElementById('k'),m=document.getElementById('m');
+async function ouvrir(mot){
+  m.textContent='Ouverture…';
+  let page;
+  try{
+    const r=await fetch('histoire.bin');if(!r.ok)throw new Error('réseau');
+    const b=new Uint8Array(await r.arrayBuffer()),s=crypto.subtle;
+    const base=await s.importKey('raw',new TextEncoder().encode(mot),'PBKDF2',false,['deriveKey']);
+    const cle=await s.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    page=new TextDecoder().decode(await s.decrypt({name:'AES-GCM',iv:b.slice(16,28)},cle,b.slice(28)));
+  }catch(e){m.textContent=e.name==='OperationError'?'Mot de passe incorrect.':'Impossible de charger la page. Réessaie.';return}
+  document.open();document.write(page);document.close();
+}
+f.onsubmit=e=>{e.preventDefault();ouvrir(k.value.trim().toLowerCase())};
+if(location.hash.length>1){k.value=decodeURIComponent(location.hash.slice(1));ouvrir(k.value)}
+</script></body></html>
